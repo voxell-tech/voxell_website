@@ -13,9 +13,17 @@
 }
 
 /// A star count that assets/js/stars.js keeps live. `stars` is the
-/// snapshot shown until then.
+/// snapshot shown until then. The star is an SVG: Geist Mono has no ★,
+/// and the fallback font's is tiny at any size.
 #let stars(repo, stars) = html.span(class: "stars")[
-  #html.span(class: "stars-icon", aria-hidden: true)[★]
+  #html.elem("svg", attrs: (
+    class: "stars-icon",
+    viewBox: "0 0 24 24",
+    aria-hidden: "true",
+    fill: "currentColor",
+  ), html.elem("path", attrs: (
+    d: "M12 2.2l2.95 6.3 6.85.75-5.1 4.7 1.4 6.8L12 17.3l-6.1 3.45 1.4-6.8-5.1-4.7 6.85-.75z",
+  )))
   #html.elem("span", attrs: (data-stars: repo))[#str(stars)]
 ]
 

@@ -208,8 +208,9 @@ body > nav a:has(> .brand) {
 .card-featured .card-body {
     @apply p-6 gap-2.5;
 }
+/* Centred, so the star count lines up with the title beside it. */
 .card-head {
-    @apply flex items-start justify-between gap-3;
+    @apply flex items-center justify-between gap-3;
 }
 .card-title {
     @apply inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight text-text;
@@ -246,11 +247,11 @@ body > nav a:has(> .brand) {
     @apply font-mono text-xs text-muted/80 mt-1;
 }
 .stars {
-    @apply inline-flex items-center gap-1 font-mono text-xs text-muted whitespace-nowrap pt-1.5;
+    @apply inline-flex items-center gap-1 font-mono text-sm leading-none text-muted whitespace-nowrap;
 }
-/* The ★ glyph is small for its font size; set it larger than the count. */
+/* The star, an inline SVG (components/visuals.typ), larger than the count. */
 .stars-icon {
-    @apply text-yellow text-base leading-none;
+    @apply text-yellow w-4 h-4 shrink-0;
 }
 [data-theme="light"] .stars-icon {
     @apply text-orange;
@@ -301,7 +302,7 @@ body > nav a:has(> .brand) {
     @apply flex flex-wrap items-center gap-2 mt-2;
 }
 .project-row-links .stars {
-    @apply pt-0 ml-2;
+    @apply ml-2;
 }
 .link-pill {
     @apply inline-flex items-center h-8 px-3.5 rounded-lg border border-line-strong text-sm font-medium text-text no-underline transition-colors;
