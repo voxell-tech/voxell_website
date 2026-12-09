@@ -23,6 +23,10 @@
     // Orygami's turbofan board, the engine assembling.
     image: "motiongfx.webp",
     video: "motiongfx",
+    // MotionGfx's mark (motiongfx/assets/logo/): base8 on dark, base1 on
+    // light, from monokai_vox's dark palette.
+    logo: "motiongfx.svg",
+    logo-light: "motiongfx-light.svg",
     stars: 408,
     roadmap: true,
   ),
