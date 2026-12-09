@@ -4,35 +4,29 @@
 
 #tola-meta((
   title: "Projects",
-  summary: "Every Voxell project: MotionGfx, Fynix, Velyst, Moxie, Motion Matching, Xad, Cornix, and the small crates they're built on.",
+  summary: "Every Voxell project: MotionGfx, Fynix, Velyst, Hamlet, Moxie, Xad, Cornix, and the small crates they're built on.",
 ))
 
-#html.section(class: "section pt-16")[
+#html.section(class: "section page-top")[
   #vis.heading(
     [Projects],
     [Everything We Make],
     body: [All free and open source, mostly Rust, often Bevy.],
+    level: 1,
   )
-  #html.div(class: "bento")[
-    #for (i, p) in projects.enumerate() {
-      // Alternate wide and narrow, so rows don't line up in a grid.
-      // A last tile on its own row takes all of it.
-      let wide = calc.rem(calc.quo(i, 2) + i, 2) == 0
-      let alone = i == projects.len() - 1 and calc.odd(projects.len())
-      vis.tile(p, size: if alone { "md:col-span-12" } else if wide {
-        "md:col-span-7"
-      } else { "md:col-span-5" })
-    }
-  ]
+  #html.div(class: "flex flex-col", {
+    for p in projects { vis.row(p) }
+  })
 ]
 
-#html.section(class: "section")[
+#html.section(class: "section section-tight")[
   #vis.heading(
     [Foundations],
     [The Small Crates Underneath],
-    body: [Building blocks the projects above use, each usable on its own.],
+    body: [Building blocks the projects above use, each usable on its
+      own.],
   )
-  #html.div(class: "grid gap-3 sm:grid-cols-2")[
-    #for c in foundations { vis.crate-chip(c) }
-  ]
+  #html.div(class: "grid gap-px sm:grid-cols-2 lg:grid-cols-4 crates", {
+    for c in foundations { vis.crate-card(c) }
+  })
 ]

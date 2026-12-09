@@ -7,94 +7,162 @@
 // Opens in a new tab, for links that leave the site.
 #let external = (target: "_blank", rel: ("noopener", "noreferrer"))
 
-/// MotionGfx's "It's Just Code" bars, in CSS: the heights are the
-/// demo's own `HEIGHTS` (js_motiongfx/src/demos/bars.rs, out of a
-/// 160 baseline), rising 60 ms apart over 600 ms, as it does.
-#let motion-bars = {
-  let heights = (60, 110, 40, 130, 80, 150, 100, 55, 120, 70)
-  html.elem("div", attrs: (class: "mgfx-bars", aria-hidden: "true"))[
-    #for (i, h) in heights.enumerate() {
-      html.elem("span", attrs: (
-        style: "--i: " + str(i) + "; --h: " + str(calc.round(h / 160 * 100)) + "%",
-      ))[]
-    }
-  ]
+/// Where a project lives: its site when it has one, else its repo.
+#let home(project) = if project.site != none { project.site } else {
+  "https://github.com/" + project.repo
 }
 
 /// A star count that assets/js/stars.js keeps live. `stars` is the
 /// snapshot shown until then.
-#let stars(repo, stars) = html.span(class: "inline-flex items-center gap-1")[
-  #html.span(class: "text-yellow")[★]
+#let stars(repo, stars) = html.span(class: "stars")[
+  #html.span(class: "stars-icon", aria-hidden: true)[★]
   #html.elem("span", attrs: (data-stars: repo))[#str(stars)]
 ]
 
-/// A small rounded label.
-#let chip(body) = html.span(class: "tile-chip")[#body]
-
-/// One project as a picture-first tile. `size` is its classes in the
-/// bento grid. The tile links to the project's site when it has one,
-/// else its repository.
-#let tile(project, size: "") = {
-  let href = if project.site != none { project.site } else {
-    "https://github.com/" + project.repo
+/// A project's picture: its screenshot, with its clip over it when it
+/// has one, or a field of faint voxels when it has neither. A clip
+/// loads nothing until assets/js/videos.js plays it on screen, and it
+/// stays hidden until it is playing, so the still shows until then,
+/// and for good to anyone who asked for less motion or data.
+#let media(project) = html.div(class: "card-media")[
+  #if project.image != none {
+    html.elem("img", attrs: (
+      src: "/images/projects/" + project.image,
+      alt: project.title + " screenshot",
+      loading: "lazy",
+      style: "object-position: " + project.at("focus", default: "top"),
+    ))
+  } else {
+    html.div(class: "voxel-pattern")[]
   }
-  html.a(
-    class: cls("project-tile group", size),
-    href: href,
-    ..external,
-  )[
-    #html.div(class: "project-tile-media")[
-      #if project.id == "motiongfx" {
-        motion-bars
-      } else if project.image != none {
-        html.elem("img", attrs: (
-          src: "/images/projects/" + project.image,
-          alt: project.title + " screenshot",
-          loading: "lazy",
-          style: "object-position: " + project.at("focus", default: "top"),
-        ))
-      } else {
-        html.div(class: "voxel-pattern")[]
-      }
-    ]
-    #html.div(class: "project-tile-scrim")[]
-    #html.div(class: "project-tile-body")[
-      #html.div(class: "flex items-center gap-2 mb-1")[
-        #html.h3(class: "text-2xl font-bold text-text")[#project.title]
-        #html.span(class: "project-tile-arrow")[↗]
-      ]
-      #html.p(class: "text-subtle text-sm sm:text-base mb-3 max-w-md")[
-        #project.blurb
-      ]
-      #html.div(class: "flex flex-wrap items-center gap-2 text-xs", {
-        chip(stars(project.repo, project.stars))
-        for t in project.tags { chip(t) }
-        if project.site != none {
-          html.span(class: "tile-chip tile-chip-accent")[Website]
-        }
-      })
-    ]
-  ]
+  #if project.at("video", default: none) != none {
+    html.elem("video", attrs: (
+      src: "/videos/" + project.video + ".mp4",
+      muted: "",
+      loop: "",
+      playsinline: "",
+      preload: "none",
+      disablepictureinpicture: "",
+      data-clip: "",
+      aria-hidden: "true",
+    ))[]
+  }
+]
+
+/// The project's own mark, beside its name, or nothing when it has
+/// none. A mark drawn for dark backgrounds can have a `logo-light`
+/// twin, and each shows only in its theme.
+#let logo(project) = {
+  let mark(file, class) = html.elem("img", attrs: (
+    class: class,
+    src: "/images/logos/" + file,
+    alt: "",
+  ))
+  let light = project.at("logo-light", default: none)
+  if project.at("logo", default: none) != none {
+    mark(project.logo, if light != none { "logo-mark logo-dark" } else {
+      "logo-mark"
+    })
+  }
+  if light != none { mark(light, "logo-mark logo-light") }
 }
 
-/// A small crate, as a row of name and one line.
-#let crate-chip(c) = html.a(
-  class: "crate-chip group",
+/// Its tags, as one quiet line: "Rust · Bevy · Typst".
+#let tags(project) = html.span(class: "card-tags")[
+  #project.tags.join(" · ")
+]
+
+/// One project as a card: picture on top, words under it. `featured`
+/// cards are larger and say a little more.
+#let card(project, featured: false) = html.a(
+  class: cls("card group", if featured { "card-featured" }),
+  href: home(project),
+  ..external,
+)[
+  #media(project)
+  #html.div(class: "card-body")[
+    #html.div(class: "card-head")[
+      #html.h3(class: "card-title")[
+        #logo(project)
+        #project.title
+        #html.span(class: "card-arrow", aria-hidden: true)[↗]
+      ]
+      #stars(project.repo, project.stars)
+    ]
+    #html.p(class: "card-blurb")[#project.blurb]
+    #tags(project)
+  ]
+]
+
+/// One project as a row of the projects index: picture beside its
+/// name, words and links.
+#let row(project) = html.article(class: "project-row")[
+  // The title links too, so the picture stays out of the tab order.
+  #html.elem("a", attrs: (
+    class: "project-row-media",
+    href: home(project),
+    tabindex: "-1",
+    aria-hidden: "true",
+    target: "_blank",
+    rel: "noopener noreferrer",
+  ))[#media(project)]
+  #html.div(class: "project-row-body")[
+    #tags(project)
+    #html.h2(class: "project-row-title")[
+      #html.a(href: home(project), ..external)[
+        #logo(project)
+        #project.title
+      ]
+    ]
+    #html.p(class: "project-row-blurb")[#project.blurb]
+    #html.div(class: "project-row-links", {
+      if project.site != none {
+        html.a(class: "link-pill", href: project.site, ..external)[Website ↗]
+      }
+      html.a(
+        class: "link-pill",
+        href: "https://github.com/" + project.repo,
+        ..external,
+      )[GitHub ↗]
+      if project.roadmap {
+        html.a(class: "link-pill", href: "/roadmaps/#" + project.id)[
+          Roadmap
+        ]
+      }
+      stars(project.repo, project.stars)
+    })
+  ]
+]
+
+/// A small crate: its name, one line, and where it lives.
+#let crate-card(c) = html.a(
+  class: "crate group",
   href: "https://github.com/" + c.repo,
   ..external,
 )[
-  #html.span(class: "font-mono font-semibold text-text group-hover:text-accent transition-colors")[#c.id]
-  #html.span(class: "text-muted text-sm")[#c.blurb]
+  #html.span(class: "crate-name")[
+    #c.id
+    #html.span(class: "card-arrow", aria-hidden: true)[↗]
+  ]
+  #html.span(class: "crate-blurb")[#c.blurb]
 ]
 
-/// A section's heading block: a small label above a large title,
-/// with an optional line under it.
-#let heading(label, title, body: none) = html.div(
-  class: "mb-10 max-w-2xl",
+/// A section's heading: a small label above its tagline, an optional
+/// line under them, and an optional link off to the side. `level`
+/// is 1 for a page's own heading.
+#let heading(label, title, body: none, action: none, level: 2) = html.div(
+  class: if level == 1 { "page-head" } else { "section-head" },
 )[
-  #html.p(class: "section-label")[#label]
-  #html.h2(class: "text-4xl sm:text-5xl font-black tracking-tight mb-3")[#title]
-  #if body != none { html.p(class: "text-muted text-lg")[#body] }
+  #html.div[
+    #html.p(class: "section-label")[#label]
+    #if level == 1 {
+      html.h1(class: "page-title")[#title]
+    } else {
+      html.h2(class: "section-title")[#title]
+    }
+    #if body != none { html.p(class: "section-lede")[#body] }
+  ]
+  #if action != none { action }
 ]
 
 /// A logo drawn in the text colour, from an SVG used as a mask. `src`
@@ -110,21 +178,18 @@
   ))[]
 }
 
-/// A row of round logo links to Voxell's other homes.
-#let socials = html.div(class: "socials", {
-  for (name, label) in (
-    ("github", "GitHub"),
-    ("youtube", "YouTube"),
-    ("reddit", "Reddit"),
-    ("linkedin", "LinkedIn"),
-    ("instagram", "Instagram"),
-  ) {
-    html.a(
-      class: "social-bubble",
-      href: links.at(name),
-      title: label,
-      aria-label: label,
-      ..external,
-    )[#icon(name)]
-  }
-})
+/// One way to take part: a logo, what it is, and a line on why.
+#let way-in(href, logo, title, body, leaves: true) = html.a(
+  class: "way-in group",
+  href: href,
+  ..if leaves { external },
+  // In code, so no whitespace lands between the flex items.
+  {
+    html.span(class: "way-in-icon", icon(logo))
+    html.span(class: "flex flex-col gap-0.5 min-w-0", {
+      html.span(class: "way-in-title", title)
+      html.span(class: "way-in-body", body)
+    })
+    html.span(class: "way-in-arrow", aria-hidden: true)[→]
+  },
+)

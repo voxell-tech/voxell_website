@@ -1,10 +1,15 @@
-// Voxell's projects, in the order the site shows them. The home
-// page's bento grid, the projects page and the roadmaps read this.
+// Voxell's projects, in the order the site shows them. The projects
+// page lists them all and the roadmaps take those with `roadmap`; the
+// home page picks its four by id.
 //
 // `image` is under assets/images/projects/, cropped to its tile from
-// `focus` (a CSS object-position, "top" when unset). `stars` is a
-// snapshot from GitHub, shown until assets/js/stars.js fetches live
-// counts.
+// `focus` (a CSS object-position, "top" when unset). `video` names a
+// silent loop under assets/videos/ (`<video>.mp4`, 960x600) that plays
+// over the image once the card is on screen; the image is its poster.
+// `logo` is the project's own mark under assets/images/logos/, shown
+// beside its name, with `logo-light` for the light theme when the mark
+// needs one. `stars` is a snapshot from GitHub, shown until assets/js/stars.js
+// fetches live counts.
 // `roadmap` puts the project on /roadmaps/.
 
 #let projects = (
@@ -15,7 +20,13 @@
     site: "https://motiongfx.voxell.dev",
     blurb: "Motion graphics in plain Rust, on any renderer.",
     tags: ("Rust", "Animation"),
-    image: none,
+    // Orygami's turbofan board, the engine assembling.
+    image: "motiongfx.webp",
+    video: "motiongfx",
+    // MotionGfx's mark (motiongfx/assets/logo/): base8 on dark, base1 on
+    // light, from monokai_vox's dark palette.
+    logo: "motiongfx.svg",
+    logo-light: "motiongfx-light.svg",
     stars: 408,
     roadmap: true,
   ),
@@ -26,9 +37,9 @@
     site: "https://fynix.voxell.dev",
     blurb: "A reactive view tree, styled like a Typst document.",
     tags: ("Rust", "UI"),
+    // A reel of apps built with it: Hamlet, Moxie and Orygami.
     image: "fynix.webp",
-    // The gallery's content sits in its top-left corner.
-    focus: "left top",
+    video: "fynix",
     stars: 18,
     roadmap: true,
   ),
@@ -39,8 +50,27 @@
     site: none,
     blurb: "Interactive Typst content in Bevy, drawn with Vello.",
     tags: ("Rust", "Bevy", "Typst"),
+    // Orygami's turbofan board, its Brayton cycle typeset and plotted.
     image: "velyst.webp",
+    video: "velyst",
+    logo: "velyst.svg",
     stars: 273,
+    roadmap: true,
+  ),
+  (
+    id: "hamlet",
+    title: "Hamlet",
+    repo: "voxell-tech/hamlet",
+    site: "https://hamlet.gg",
+    blurb: "Lead teams of AI agents, as robots in a small 3D world.",
+    tags: ("Rust", "Bevy", "AI"),
+    // An orbit over the realm.
+    image: "hamlet.webp",
+    video: "hamlet",
+    // Hamlet's mark (hamlet/brand/mark/), without its wordmark.
+    logo: "hamlet.svg",
+    logo-light: "hamlet-light.svg",
+    stars: 8,
     roadmap: true,
   ),
   (
@@ -52,17 +82,6 @@
     tags: ("Rust", "Bevy", "Editor"),
     image: "moxie.webp",
     stars: 18,
-    roadmap: false,
-  ),
-  (
-    id: "bevy_motion_matching",
-    title: "Motion Matching",
-    repo: "voxell-tech/bevy_motion_matching",
-    site: none,
-    blurb: "Characters pick the next pose by matching trajectory, with no state machine.",
-    tags: ("Rust", "Bevy", "Animation"),
-    image: "motion-matching.webp",
-    stars: 61,
     roadmap: false,
   ),
   (
