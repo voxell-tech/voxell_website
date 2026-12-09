@@ -13,7 +13,13 @@
     links.reddit,
     links.instagram,
   ),
-  og-image: "/images/og.png?v=2",
+  // Social preview card, 1200x630 (assets/images/og.png, made from
+  // scripts/og-image.typ). Bump `v` whenever the image changes:
+  // Discord, X, and others cache preview images by URL.
+  og-image: "/images/og.png?v=3",
+  og-image-alt: "Voxell: building tools to solve real, challenging problems. A voxel cube in cyan and purple.",
+  // An embed's side on Discord, and a phone's browser bar.
+  theme-color: "#78dce8",
   // The Voxell logo and its name.
   brand: html.span(class: "brand", {
     html.elem("img", attrs: (src: "/icons/voxell.svg", alt: ""))
