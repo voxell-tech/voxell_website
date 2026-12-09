@@ -1,6 +1,8 @@
-// The home page hero: an isometric field of voxel columns that rolls
-// in slow waves and rises under the pointer. Plain Canvas 2D, no
-// libraries.
+// The home page hero: a small voxel sculpture that turns slowly and
+// rebuilds itself every few seconds, cube by cube, into the next
+// shape: the V of Voxell, a sphere, MotionGfx's bars, a torus and a
+// stepped pyramid. Plain Canvas 2D, no libraries, drawn flat on the
+// page with no frame.
 //
 // Loaded by the kit's demo-bootstrap.js through the hero's
 // `data-demo-src`, once per page load. Tola's SPA navigation swaps the
@@ -8,46 +10,141 @@
 // `tola:navigate` and picks up a fresh canvas when the home page comes
 // back.
 
+// Seconds a shape stands before it rebuilds, and how long a rebuild
+// takes from the first cube's start to the last cube's landing.
+const HOLD = 2.4;
+const MORPH = 1.8;
+// The share of MORPH over which cube starts are spread, bottom first.
+const SPREAD = 0.6;
+// How far the camera looks down, and how fast the sculpture turns.
+const PITCH = 0.56;
+const SPIN = 0.32;
+// A cube's size against its cell, so the grid reads as voxels.
+const FILL = 0.9;
+
 function rgb(hex) {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-// `c` mixed toward `to` by `t`, as a CSS colour.
-function mix(c, to, t) {
-  const m = c.map((v, i) => Math.round(v + (to[i] - v) * t));
-  return `rgb(${m[0]}, ${m[1]}, ${m[2]})`;
+function mix(a, b, t) {
+  return a.map((v, i) => v + (b[i] - v) * t);
 }
 
-// Monokai Pro, from low columns to high ones, in both themes.
-const PALETTE = ["#78dce8", "#a9dc76", "#ffd866", "#fc9867", "#ff6188", "#ab9df2"].map(rgb);
+function css(c) {
+  return `rgb(${c.map(Math.round).join(", ")})`;
+}
 
-// How each theme lights the field. A face is its column's colour,
-// darkened toward `shadow` (sides more than tops, by up to `shade`),
-// then faded into `bg` by depth and height: a column at the floor
-// keeps `floor` of its colour, the tallest keep all of it.
-//
-// On the dark page the shadow is the page itself, so low columns sink
-// into it. On the light page that would make sides paler than tops and
-// the floor milky, so sides darken toward ink, and the floor keeps more
-// colour.
+// Flat colours, low cubes to high: the accent rising into purple.
+// Sides darken toward `shadow` by how far they turn from the light.
 const THEMES = {
   dark: {
-    bg: rgb("#19181a"),
+    ramp: ["#78dce8", "#ab9df2"].map(rgb),
     shadow: rgb("#19181a"),
-    shade: 1,
-    floor: 0.32,
+    shade: 0.55,
   },
   light: {
-    bg: rgb("#f6f6f6"),
+    ramp: ["#2fb3c4", "#7f6be0"].map(rgb),
     shadow: rgb("#2d2a2e"),
-    shade: 0.7,
-    floor: 0.62,
+    shade: 0.42,
   },
 };
 
-const N = 66;
-const MAX = 6;
+// ---- Shapes, as integer cells [x, y, z] with y up. ----
+
+function voxelV() {
+  const rows = [
+    "XX.....XX",
+    "XX.....XX",
+    ".XX...XX.",
+    ".XX...XX.",
+    "..XX.XX..",
+    "..XX.XX..",
+    "...XXX...",
+  ];
+  const cells = [];
+  rows.forEach((row, r) => {
+    [...row].forEach((c, x) => {
+      if (c !== "X") return;
+      for (let z = 0; z < 2; z++) cells.push([x, rows.length - 1 - r, z]);
+    });
+  });
+  return cells;
+}
+
+function sphere() {
+  const cells = [];
+  for (let x = -4; x <= 4; x++)
+    for (let y = -4; y <= 4; y++)
+      for (let z = -4; z <= 4; z++)
+        if (x * x + y * y + z * z <= 3.6 * 3.6) cells.push([x, y, z]);
+  return cells;
+}
+
+// MotionGfx's "It's Just Code" bars (js_motiongfx/src/demos/bars.rs),
+// out of a 160 baseline, eight cubes at the tallest.
+function bars() {
+  const heights = [60, 110, 40, 130, 80, 150, 100, 55, 120, 70];
+  const cells = [];
+  heights.forEach((h, x) => {
+    const n = Math.max(1, Math.round((h / 160) * 8));
+    for (let y = 0; y < n; y++)
+      for (let z = 0; z < 2; z++) cells.push([x, y, z]);
+  });
+  return cells;
+}
+
+function torus() {
+  const cells = [];
+  // Three layers: a full ring in the middle, narrower ones above
+  // and below.
+  const R = 3.6;
+  const r = 1.3;
+  for (let x = -5; x <= 5; x++)
+    for (let y = -1; y <= 1; y++)
+      for (let z = -5; z <= 5; z++) {
+        const q = Math.hypot(x, z) - R;
+        if (q * q + y * y <= r * r) cells.push([x, y, z]);
+      }
+  return cells;
+}
+
+function pyramid() {
+  const cells = [];
+  for (let y = 0; y < 4; y++) {
+    const half = 3 - y;
+    for (let x = -half; x <= half; x++)
+      for (let z = -half; z <= half; z++) cells.push([x, y, z]);
+  }
+  return cells;
+}
+
+// Centres a shape on the origin and sorts it bottom up, then outward,
+// so a rebuild lays the lowest cubes first.
+function prepare(cells) {
+  const lo = [0, 1, 2].map((k) => Math.min(...cells.map((c) => c[k])));
+  const hi = [0, 1, 2].map((k) => Math.max(...cells.map((c) => c[k])));
+  const mid = lo.map((l, k) => (l + hi[k]) / 2);
+  return cells
+    .map((c) => c.map((v, k) => v - mid[k]))
+    .sort((a, b) => a[1] - b[1] || Math.hypot(a[0], a[2]) - Math.hypot(b[0], b[2]));
+}
+
+const SHAPES = [voxelV, sphere, bars, torus, pyramid].map((f) => prepare(f()));
+const COUNT = Math.max(...SHAPES.map((s) => s.length));
+
+// Where each of the COUNT cubes sits in `shape`: one per cell, and the
+// spare ones shrunk to nothing inside a cell that is used.
+function targets(shape) {
+  return Array.from({ length: COUNT }, (_, i) =>
+    i < shape.length
+      ? [...shape[i], 1]
+      : [...shape[(i * 7) % shape.length], 0],
+  );
+}
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const clamp = (t) => Math.min(1, Math.max(0, t));
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -56,15 +153,21 @@ function mount(canvas) {
   canvas.dataset.mounted = "true";
 
   const ctx = canvas.getContext("2d");
-  const heights = new Float32Array(N * N).fill(1);
-  const pointer = { i: -100, j: -100, strength: 0 };
   let width = 0;
   let height = 0;
-  let tile = 0;
   let visible = true;
   let last = performance.now();
   let time = 0;
   let frame = 0;
+
+  let shape = 0;
+  let from = targets(SHAPES[0]);
+  let to = from;
+  let morphStart = -Infinity;
+  let holdStart = 0;
+  const cubes = from.map((c) => [...c]);
+
+  const pointer = { on: false, x: 0, spin: 0 };
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -73,105 +176,100 @@ function mount(canvas) {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // Wide enough that the field runs off both sides.
-    tile = Math.max(26, width / 24);
   }
 
-  // The field's centre: lower than the canvas centre, so the title
-  // sits over the far, calmer side.
-  function origin() {
-    return [width / 2, height * 0.62 - (N * tile) / 4];
+  // Moves every cube along its path for the current time.
+  function step() {
+    const span = MORPH * (1 - SPREAD);
+    for (let i = 0; i < COUNT; i++) {
+      const delay = (i / (COUNT - 1)) * SPREAD * MORPH;
+      const t = ease(clamp((time - morphStart - delay) / span));
+      const a = from[i];
+      const b = to[i];
+      const c = cubes[i];
+      for (let k = 0; k < 4; k++) c[k] = a[k] + (b[k] - a[k]) * t;
+      // A cube that travels hops a little on its way.
+      const far = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      c[1] += Math.sin(Math.PI * t) * Math.min(2.5, far * 0.35);
+    }
   }
 
-  function target(i, j, t) {
-    const wave =
-      (0.5 + 0.5 * Math.sin(i * 0.33 + t * 0.7)) *
-      (0.5 + 0.5 * Math.cos(j * 0.29 - t * 0.55));
-    const ripple = 0.5 + 0.5 * Math.sin((i + j) * 0.18 - t * 0.9);
-    const di = i - pointer.i;
-    const dj = j - pointer.j;
-    const bump = pointer.strength * 5 * Math.exp(-(di * di + dj * dj) / 14);
-    // Whole numbers: columns step a voxel at a time. Squaring the
-    // wave keeps most of the floor low, so the peaks stand out.
-    return Math.min(
-      MAX,
-      Math.max(0, Math.round(wave * wave * 4.5 + ripple * 1.3 - 0.2 + bump)),
-    );
+  function advance() {
+    if (reduced.matches) return;
+    if (time - holdStart < HOLD + MORPH) return;
+    from = cubes.map((c) => [...c]);
+    shape = (shape + 1) % SHAPES.length;
+    to = targets(SHAPES[shape]);
+    morphStart = time;
+    holdStart = time;
   }
 
-  function draw(dt) {
+  function draw() {
     const light = document.documentElement.dataset.theme === "light";
-    const { bg, shadow, shade, floor } = light ? THEMES.light : THEMES.dark;
-    const [cx, cy] = origin();
-    const hw = tile / 2;
-    const hh = tile / 4;
-    const unit = tile * 0.36;
-    const ease = 1 - Math.exp(-dt * 10);
-
+    const { ramp, shadow, shade } = light ? THEMES.light : THEMES.dark;
     ctx.clearRect(0, 0, width, height);
-    ctx.lineJoin = "round";
+    if (!width || !height) return;
 
-    // Back to front, so nearer columns cover farther ones.
-    for (let s = 0; s < 2 * N - 1; s++) {
-      for (let i = Math.max(0, s - N + 1); i <= Math.min(s, N - 1); i++) {
-        const j = s - i;
-        const k = i * N + j;
-        const goal = target(i, j, time);
-        heights[k] += (goal - heights[k]) * (reduced.matches ? 1 : ease);
-        const h = heights[k];
+    const angle = (reduced.matches ? 0.65 : time * SPIN) + pointer.spin;
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const sp = Math.sin(PITCH);
+    const cp = Math.cos(PITCH);
+    const unit = Math.min(width, height) / 14;
+    const cx = width / 2;
+    const cy = height / 2;
 
-        const x = cx + (i - j) * hw;
-        const y = cy + (i + j) * hh - h * unit;
-        if (x < -tile || x > width + tile || y > height + tile) continue;
+    const project = (x, y, z) => {
+      const x1 = x * cos - z * sin;
+      const z1 = x * sin + z * cos;
+      return [cx + x1 * unit, cy + (-y * cp + z1 * sp) * unit];
+    };
 
-        // Fade the far edge and the near rows into the page, and let
-        // the taller columns light up.
-        const depth = s / (2 * N - 2);
-        const fade =
-          Math.min(1, Math.max(0, depth * 2.4 - 0.2)) *
-          Math.min(1, (1 - depth) * 6);
-        const lit = floor + (1 - floor) * Math.min(1, h / (MAX - 1));
-        const colour = PALETTE[Math.min(PALETTE.length - 1, Math.floor(h))];
-        // A face shaded by `t` (0 for a lit top, more for the sides).
-        const toward = (t) => {
-          const shaded = colour.map(
-            (v, n) => v + (shadow[n] - v) * t * shade,
-          );
-          return mix(shaded, bg, 1 - fade * lit);
-        };
+    // Back to front: farthest cube centres first.
+    const order = [];
+    for (let i = 0; i < COUNT; i++) {
+      const c = cubes[i];
+      if (c[3] < 0.02) continue;
+      const z1 = c[0] * sin + c[2] * cos;
+      order.push([z1 * cp + c[1] * sp, i]);
+    }
+    order.sort((a, b) => a[0] - b[0]);
 
-        const z = h * unit;
-        // Left face.
-        ctx.fillStyle = toward(0.45);
+    // Each side face, as its normal and its four corners on a unit cube.
+    const sides = [
+      [1, 0, [[1, 1, -1], [1, 1, 1], [1, -1, 1], [1, -1, -1]]],
+      [-1, 0, [[-1, 1, 1], [-1, 1, -1], [-1, -1, -1], [-1, -1, 1]]],
+      [0, 1, [[1, 1, 1], [-1, 1, 1], [-1, -1, 1], [1, -1, 1]]],
+      [0, -1, [[-1, 1, -1], [1, 1, -1], [1, -1, -1], [-1, -1, -1]]],
+    ];
+
+    for (const [, i] of order) {
+      const [x, y, z, s] = cubes[i];
+      const h = (FILL * s) / 2;
+      const colour = mix(ramp[0], ramp[1], clamp((y + 4) / 8));
+      const face = (corners, fill) => {
+        ctx.fillStyle = fill;
         ctx.beginPath();
-        ctx.moveTo(x - hw, y + hh);
-        ctx.lineTo(x, y + 2 * hh);
-        ctx.lineTo(x, y + 2 * hh + z);
-        ctx.lineTo(x - hw, y + hh + z);
-        ctx.fill();
-        // Right face.
-        ctx.fillStyle = toward(0.62);
-        ctx.beginPath();
-        ctx.moveTo(x + hw, y + hh);
-        ctx.lineTo(x, y + 2 * hh);
-        ctx.lineTo(x, y + 2 * hh + z);
-        ctx.lineTo(x + hw, y + hh + z);
-        ctx.fill();
-        // Top face.
-        ctx.fillStyle = toward(0.08);
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + hw, y + hh);
-        ctx.lineTo(x, y + 2 * hh);
-        ctx.lineTo(x - hw, y + hh);
+        corners.forEach(([dx, dy, dz], n) => {
+          const [px, py] = project(x + dx * h, y + dy * h, z + dz * h);
+          if (n) ctx.lineTo(px, py);
+          else ctx.moveTo(px, py);
+        });
         ctx.closePath();
         ctx.fill();
-        // Grid lines: a touch of colour on the dark page, a darker
-        // shade of the face on the light one.
-        ctx.strokeStyle = light ? toward(0.3) : mix(bg, colour, 0.18 * fade);
-        ctx.lineWidth = 1;
-        ctx.stroke();
+      };
+
+      for (const [nx, nz, corners] of sides) {
+        // Only the sides turned toward the camera show.
+        if (nx * sin + nz * cos <= 0) continue;
+        // The light comes from the left: sides turned right are darker.
+        const toward = nx * cos - nz * sin;
+        face(corners, css(mix(colour, shadow, shade * (0.45 + 0.35 * toward))));
       }
+      face(
+        [[1, 1, 1], [1, 1, -1], [-1, 1, -1], [-1, 1, 1]],
+        css(colour),
+      );
     }
   }
 
@@ -181,8 +279,12 @@ function mount(canvas) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!reduced.matches) time += dt;
-    pointer.strength += ((pointer.on ? 1 : 0) - pointer.strength) * Math.min(1, dt * 4);
-    draw(dt);
+    // The pointer turns the sculpture a little, and lets go slowly.
+    const goal = pointer.on ? pointer.x * 1.1 : 0;
+    pointer.spin += (goal - pointer.spin) * Math.min(1, dt * 3);
+    advance();
+    step();
+    draw();
     if (visible && !document.hidden && !reduced.matches) {
       frame = requestAnimationFrame(tick);
     }
@@ -209,38 +311,31 @@ function mount(canvas) {
   });
   observer.observe(canvas);
 
-  // The pointer, projected back onto the grid.
-  canvas.parentElement.addEventListener("pointermove", (event) => {
+  const area = canvas.closest(".hero") ?? canvas.parentElement;
+  area.addEventListener("pointermove", (event) => {
     const rect = canvas.getBoundingClientRect();
-    const [cx, cy] = origin();
-    const a = (event.clientX - rect.left - cx) / (tile / 2);
-    const b = (event.clientY - rect.top - cy) / (tile / 4);
-    pointer.i = (a + b) / 2;
-    pointer.j = (b - a) / 2;
+    pointer.x = (event.clientX - rect.left) / rect.width - 0.5;
     pointer.on = true;
-    if (reduced.matches) draw(1);
+    if (reduced.matches) start();
   });
-  canvas.parentElement.addEventListener("pointerleave", () => {
+  area.addEventListener("pointerleave", () => {
     pointer.on = false;
   });
 
   document.addEventListener("visibilitychange", start);
-  // The theme toggle repaints a paused field too.
-  const themeWatch = new MutationObserver(() => draw(1));
+  // The theme toggle repaints a paused sculpture too.
+  const themeWatch = new MutationObserver(draw);
   themeWatch.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
 
-  // Settle on the first frame instead of growing from flat.
-  for (let k = 0; k < N * N; k++) {
-    heights[k] = target(Math.floor(k / N), k % N, 0);
-  }
   // Sized from the canvas itself, not the window, so a layout that
   // settles after the script runs (late CSS, fonts) still fits.
   const sizeWatch = new ResizeObserver(() => {
     resize();
-    draw(1);
+    step();
+    draw();
     start();
   });
   sizeWatch.observe(canvas);

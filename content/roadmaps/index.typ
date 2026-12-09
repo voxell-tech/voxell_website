@@ -13,13 +13,14 @@
 // switches tabs; the kit's demo-bootstrap.js loads it through
 // `data-demo-src`.
 #html.elem("section", attrs: (
-  class: "section pt-16",
+  class: "section page-top",
   data-demo-src: "/js/roadmaps.js",
 ))[
   #vis.heading(
     [Roadmaps],
     [What's Next],
     body: [Straight from each project's open issues. Pick one up.],
+    level: 1,
   )
 
   #html.elem("nav", attrs: (class: "roadmap-tabs", aria-label: "Projects"))[
@@ -43,11 +44,11 @@
         class: "flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8",
       )[
         #html.div[
-          #html.h2(class: "text-3xl font-black tracking-tight mb-1")[#p.title]
+          #html.h2(class: "text-2xl font-semibold tracking-tight mb-1")[#p.title]
           #html.p(class: "text-muted")[#p.blurb]
         ]
         #html.a(
-          class: "hero-button text-sm",
+          class: "button text-sm",
           href: "https://github.com/" + p.repo + "/issues",
           ..vis.external,
         )[All Issues on GitHub ↗]

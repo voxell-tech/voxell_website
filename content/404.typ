@@ -9,15 +9,15 @@
 ))
 
 #html.section(class: "section text-center py-32")[
-  #html.p(class: "section-label")[404]
-  #html.h1(class: "text-5xl font-black tracking-tight mb-4")[
+  #html.p(class: "font-mono text-sm text-muted mb-4")[404]
+  #html.h1(class: "page-title mb-4")[
     Page Not Found
   ]
   #html.p(class: "text-muted text-lg mb-8")[
     This page doesn't exist, or it moved.
   ]
   #html.div(class: "flex flex-wrap justify-center gap-3", {
-    html.a(class: "hero-button hero-button-primary", href: "/")[Go Home]
-    html.a(class: "hero-button", href: "/projects/")[See Projects]
+    html.a(class: "button button-primary", href: "/")[Go Home]
+    html.a(class: "button", href: "/projects/")[See Projects]
   })
 ]

@@ -34,6 +34,8 @@ cache-busting = true
 trees = [
   { source = "assets/js", url-prefix = "/js" },
   { source = "assets/images", url-prefix = "/images" },
+  { source = "assets/videos", url-prefix = "/videos" },
+  { source = "assets/webfonts", url-prefix = "/fonts" },
   { source = "shared/icons", url-prefix = "/icons" },
   { source = "shared/scripts", url-prefix = "/scripts" },
 ]

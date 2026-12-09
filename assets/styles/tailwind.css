@@ -6,73 +6,131 @@
 @import "../../shared/styles.css";
 @import "../../shared/site/site.css";
 
+/* Geist and Geist Mono (SIL OFL, assets/webfonts/LICENSE-OFL.txt),
+   served from /fonts. */
+@font-face {
+    font-family: "Geist";
+    src: url("/fonts/geist.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/fonts/geist-mono.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Raised surfaces (cards), a step up from the page. */
+    --color-raised: #211f22;
+    --color-line: rgb(255 255 255 / 0.08);
+    --color-line-strong: rgb(255 255 255 / 0.16);
+}
+
 /* A light page a step off pure white (assets/js/voxels.js fades the
    hero's field into the same colour). */
 [data-theme="light"] {
     --color-bg: #f6f6f6;
+    --color-raised: #ffffff;
+    --color-line: rgb(0 0 0 / 0.08);
+    --color-line-strong: rgb(0 0 0 / 0.16);
+}
+
+body {
+    font-feature-settings: "ss01", "cv11";
+}
+
+/* The nav and footer from the shared kit, flat and a little quieter. */
+body > nav {
+    @apply sticky top-0 z-40 bg-bg border-line;
+}
+/* The kit's donate button glows and beats; here it sits flat like the
+   rest of the page. */
+body > nav .donate-button {
+    @apply rounded-lg border-0 px-3;
+    animation: none;
+    box-shadow: none;
+}
+body > nav .donate-button::after,
+body > nav .donate-heart {
+    animation: none;
+}
+body > nav .donate-button::after {
+    display: none;
+}
+body > footer {
+    @apply border-line mt-0;
+}
+/* Its content lines up with the sections' column. */
+body > nav > div,
+body > footer > div {
+    @apply sm:px-6;
+}
+body > nav a:has(> .brand) {
+    @apply flex opacity-100;
+}
+.brand {
+    @apply inline-flex items-center gap-2 font-semibold tracking-tight text-text;
+}
+.brand img {
+    @apply h-6 w-auto;
 }
 
 /* Sections pad themselves (project.typ drops the kit's container),
    so each one is a centred column with room on the sides. */
 .section {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24;
+    @apply max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20;
+}
+.section-tight {
+    @apply pt-0 sm:pt-0;
+}
+.page-top {
+    @apply pt-14 sm:pt-20;
 }
 
 .section-label {
-    @apply text-xs font-bold uppercase tracking-[0.2em] text-accent mb-3;
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent mb-3;
+}
+.section-head {
+    @apply flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8;
+}
+.section-title {
+    @apply text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-text mb-2;
+}
+.section-lede {
+    @apply text-muted text-base sm:text-lg max-w-xl leading-relaxed;
+    text-wrap: pretty;
+}
+.page-head {
+    @apply mb-12 pb-10 border-b border-line;
+}
+.page-title {
+    @apply text-4xl sm:text-6xl font-semibold tracking-[-0.04em] text-text mb-4;
 }
 
-/* Hero. The canvas is assets/js/voxels.js's voxel field; the scrim
-   keeps the title readable over it, and the bottom fades into the
-   page. */
-.hero {
-    @apply relative overflow-hidden flex items-center justify-center;
-    /* The whole screen under the nav (49px tall). */
-    height: calc(100svh - 49px);
-    min-height: 560px;
+.text-link {
+    @apply inline-flex items-center gap-1 text-sm font-medium text-subtle no-underline whitespace-nowrap transition-colors;
+}
+.text-link:hover {
+    @apply text-accent opacity-100;
 }
 
-.voxel-field {
-    @apply absolute inset-0 w-full h-full;
+/* Buttons: flat fills, no shadows. The primary one is ink on the
+   page, so the accent is left for links and the voxels. */
+.button {
+    @apply inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-line-strong bg-transparent text-text text-[0.95rem] font-medium no-underline transition-colors;
 }
-
-.hero-scrim {
-    @apply absolute inset-0 pointer-events-none;
-    background:
-        radial-gradient(ellipse 36% 30% at 50% 46%, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 80%, transparent) 55%, transparent 100%),
-        linear-gradient(to top, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 70%, transparent) 15%, color-mix(in srgb, var(--color-bg) 30%, transparent) 30%, transparent 45%);
+.button:hover {
+    @apply bg-text/5 border-text/30 opacity-100;
 }
-/* The light field is brighter, so the title needs less of a backdrop:
-   a full one reads as a white haze. */
-[data-theme="light"] .hero-scrim {
-    background:
-        radial-gradient(ellipse 30% 24% at 50% 46%, color-mix(in srgb, var(--color-bg) 85%, transparent) 0%, color-mix(in srgb, var(--color-bg) 55%, transparent) 55%, transparent 100%),
-        linear-gradient(to top, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 70%, transparent) 15%, color-mix(in srgb, var(--color-bg) 30%, transparent) 30%, transparent 45%);
+.button-primary {
+    @apply bg-text text-bg border-text;
 }
-
-.hero-content {
-    @apply relative z-10 flex flex-col items-center text-center px-4 -mt-16;
-}
-
-.hero-title {
-    @apply text-7xl sm:text-9xl font-black tracking-tighter mb-4 leading-none;
-    background: linear-gradient(100deg, var(--color-accent) 10%, var(--color-purple) 55%, var(--color-red) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero-button {
-    @apply inline-flex items-center px-5 py-2.5 rounded-lg border border-text/15 bg-bg/60 backdrop-blur text-text font-semibold no-underline transition-all;
-}
-.hero-button:hover {
-    @apply border-accent/60 text-accent -translate-y-0.5 opacity-100;
-}
-.hero-button-primary {
-    @apply bg-accent text-bg border-accent;
-}
-.hero-button-primary:hover {
-    @apply text-bg shadow-lg shadow-accent/30;
+.button-primary:hover {
+    @apply bg-text/85 border-transparent;
 }
 
 /* A logo (components/visuals.typ's `icon`), in the text colour. */
@@ -82,148 +140,240 @@
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
 }
-.hero-button {
-    @apply gap-2;
+
+/* Hero: the words on the left, the voxel sculpture
+   (assets/js/voxels.js) on the right, straight on the page. */
+.hero {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-4 sm:pt-20 sm:pb-8 grid gap-10 lg:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center;
+}
+.hero-art {
+    @apply relative aspect-square max-h-[420px] w-full lg:max-h-none lg:aspect-auto lg:h-[480px];
+}
+.voxel-field {
+    @apply absolute inset-0 w-full h-full;
+}
+.hero-eyebrow {
+    @apply inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full border border-line-strong font-mono text-xs text-subtle;
+}
+.hero-dot {
+    @apply inline-block w-1.5 h-1.5 rounded-full bg-green;
+}
+.hero-title {
+    @apply text-[2.6rem] sm:text-[3.6rem] font-semibold tracking-[-0.045em] leading-[1.02] text-text mb-6;
+    text-wrap: balance;
+}
+.hero-em {
+    @apply text-accent;
+}
+.hero-actions {
+    @apply flex flex-wrap gap-3 mb-10;
+}
+.hero-stats {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted;
+}
+.hero-stats strong {
+    @apply font-medium text-text;
+}
+.hero-stats-sep {
+    @apply text-line-strong;
 }
 
-/* Round logo links (`socials`). */
-.socials {
-    @apply flex flex-wrap justify-center gap-3 mt-8;
+/* Project cards: picture on top, words under it. Screenshots are of
+   dark apps, so the picture well stays dark in both themes, like a
+   screen set into the page. */
+.card {
+    @apply flex flex-col overflow-hidden rounded-xl border border-line bg-raised no-underline transition-colors;
 }
-.social-bubble {
-    @apply inline-flex items-center justify-center w-11 h-11 rounded-full border border-text/10 bg-bg/60 backdrop-blur text-muted text-lg transition-all;
+.card:hover {
+    @apply border-line-strong opacity-100;
 }
-.social-bubble:hover {
-    @apply text-accent border-accent/60 -translate-y-0.5 opacity-100;
+.card-media {
+    @apply relative overflow-hidden aspect-[16/10] bg-[#19181a] border-b border-line;
 }
-
-/* Bento grid of project tiles. */
-.bento {
-    @apply grid gap-4 md:grid-cols-12;
-    grid-auto-rows: 22rem;
+.card-media img,
+.card-media video {
+    @apply absolute inset-0 w-full h-full object-cover;
 }
-
-.project-tile {
-    @apply relative block overflow-hidden rounded-2xl border border-text/10 bg-surface no-underline transition-all duration-300;
+/* A clip shows only once it plays (assets/js/videos.js), fading in
+   over its still. */
+.card-media video {
+    @apply opacity-0 transition-opacity duration-500;
 }
-.project-tile:hover {
-    @apply border-accent/50 -translate-y-1 shadow-2xl shadow-accent/10 opacity-100;
+.card-media video.is-playing {
+    @apply opacity-100;
 }
-/* The tiles are dark screenshots, so they stay dark on the light page
-   too, like screens set into it: a light scrim over them reads as
-   fog. */
-[data-theme="light"] .project-tile {
-    --color-accent: #78dce8;
-    --color-purple: #ab9df2;
-    --color-yellow: #ffd866;
-    --color-bg: #19181a;
-    --color-surface: #2d2a2e;
-    --color-text: #fcfcfa;
-    --color-muted: #939293;
-    --color-subtle: #c1c0c0;
-    color-scheme: dark;
+.card-body {
+    @apply flex flex-col gap-2 p-5 flex-1;
 }
-
-.project-tile-media {
-    @apply absolute inset-0;
+.card-featured .card-body {
+    @apply p-6 gap-2.5;
 }
-.project-tile-media img {
-    @apply w-full h-full object-cover object-top transition-transform duration-500;
+.card-head {
+    @apply flex items-start justify-between gap-3;
 }
-.project-tile:hover .project-tile-media img {
-    @apply scale-105;
+.card-title {
+    @apply inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight text-text;
 }
-
-.project-tile-scrim {
-    @apply absolute inset-0 pointer-events-none;
-    background: linear-gradient(to top, var(--color-bg) 8%, color-mix(in srgb, var(--color-bg) 75%, transparent) 38%, transparent 70%);
+.card-featured .card-title {
+    @apply text-2xl;
 }
-
-.project-tile-body {
-    @apply absolute inset-x-0 bottom-0 p-6;
+/* A project's own mark, beside its name (visuals.typ's `logo`). */
+.logo-mark {
+    @apply inline-block h-[1.1em] w-auto shrink-0 mr-0.5;
 }
-
-.project-tile-arrow {
-    @apply text-muted transition-all;
+.logo-light {
+    @apply hidden;
 }
-.project-tile:hover .project-tile-arrow {
+[data-theme="light"] .logo-dark {
+    @apply hidden;
+}
+[data-theme="light"] .logo-light {
+    @apply inline-block;
+}
+.card-arrow {
+    @apply text-muted text-[0.8em] transition-all;
+}
+.group:hover .card-arrow {
     @apply text-accent translate-x-0.5 -translate-y-0.5;
 }
-
-.tile-chip {
-    @apply inline-flex items-center px-2 py-0.5 rounded-md border border-text/10 bg-bg/70 backdrop-blur text-subtle font-medium;
+.card-blurb {
+    @apply text-muted text-sm leading-relaxed flex-1;
 }
-.tile-chip-accent {
-    @apply border-accent/40 text-accent;
+.card-featured .card-blurb {
+    @apply text-base;
+}
+.card-tags {
+    @apply font-mono text-xs text-muted/80 mt-1;
+}
+.stars {
+    @apply inline-flex items-center gap-1 font-mono text-xs text-muted whitespace-nowrap pt-1.5;
+}
+/* The ★ glyph is small for its font size; set it larger than the count. */
+.stars-icon {
+    @apply text-yellow text-base leading-none;
+}
+[data-theme="light"] .stars-icon {
+    @apply text-orange;
 }
 
-/* A tile with no picture: a field of faint voxels. */
+/* A project with no picture: a field of faint voxels. */
 .voxel-pattern {
     @apply absolute inset-0 opacity-60;
     background-image:
-        linear-gradient(30deg, color-mix(in srgb, var(--color-accent) 22%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--color-accent) 22%, transparent) 87.5%),
-        linear-gradient(150deg, color-mix(in srgb, var(--color-purple) 22%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--color-purple) 22%, transparent) 87.5%),
-        linear-gradient(90deg, color-mix(in srgb, var(--color-text) 6%, transparent) 2%, transparent 2.5%);
+        linear-gradient(30deg, rgb(120 220 232 / 0.22) 12%, transparent 12.5%, transparent 87%, rgb(120 220 232 / 0.22) 87.5%),
+        linear-gradient(150deg, rgb(171 157 242 / 0.22) 12%, transparent 12.5%, transparent 87%, rgb(171 157 242 / 0.22) 87.5%),
+        linear-gradient(90deg, rgb(252 252 250 / 0.06) 2%, transparent 2.5%);
     background-size: 56px 98px;
 }
 
-/* MotionGfx's bars (components/visuals.typ's `motion-bars`): each
-   rises 60 ms after the last, holds, and settles back, on a loop. */
-/* Above the tile's text, so the scrim doesn't dim them; at rest
-   (no animation) they stand at full height. */
-.mgfx-bars {
-    @apply absolute inset-x-8 top-8 bottom-40 flex items-end justify-between gap-2 border-b border-text/15;
+/* The projects index: one row per project. */
+.project-row {
+    @apply grid gap-6 md:gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center py-10 border-b border-line;
 }
-.mgfx-bars span {
-    @apply block flex-1 rounded-t-md;
-    height: var(--h);
-    background: linear-gradient(to top, var(--color-accent), var(--color-purple));
-    animation: mgfx-rise 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    animation-delay: calc(var(--i) * 60ms);
+.project-row:first-child {
+    @apply pt-0;
 }
-@keyframes mgfx-rise {
-    0% { height: 4%; }
-    18%, 82% { height: var(--h); }
-    100% { height: 4%; }
+.project-row-media {
+    @apply block overflow-hidden rounded-xl border border-line transition-colors;
 }
-@media (prefers-reduced-motion: reduce) {
-    .mgfx-bars span {
-        animation: none;
-    }
+.project-row-media:hover {
+    @apply border-line-strong opacity-100;
+}
+.project-row-media .card-media {
+    @apply border-b-0;
+}
+.project-row-body {
+    @apply flex flex-col items-start gap-3;
+}
+.project-row-title {
+    @apply text-3xl font-semibold tracking-[-0.03em];
+}
+.project-row-title a {
+    @apply inline-flex items-center gap-3 text-text no-underline;
+}
+.project-row-title a:hover {
+    @apply text-accent opacity-100;
+}
+.project-row-blurb {
+    @apply text-subtle text-lg leading-relaxed max-w-lg;
+}
+.project-row-links {
+    @apply flex flex-wrap items-center gap-2 mt-2;
+}
+.project-row-links .stars {
+    @apply pt-0 ml-2;
+}
+.link-pill {
+    @apply inline-flex items-center h-8 px-3.5 rounded-lg border border-line-strong text-sm font-medium text-text no-underline transition-colors;
+}
+.link-pill:hover {
+    @apply border-accent/60 text-accent opacity-100;
 }
 
-/* Foundation crates. */
-.crate-chip {
-    @apply flex flex-col gap-1 p-5 rounded-xl border border-text/10 bg-surface/40 no-underline transition-all;
+/* Foundation crates: one ruled grid, the gaps drawn as hairlines. */
+.crates {
+    @apply overflow-hidden rounded-xl border border-line bg-line;
 }
-.crate-chip:hover {
-    @apply border-accent/50 bg-surface opacity-100;
+.crate {
+    @apply flex flex-col gap-2 p-5 bg-bg no-underline transition-colors;
+}
+.crate:hover {
+    @apply bg-raised opacity-100;
+}
+.crate-name {
+    @apply inline-flex items-center gap-1.5 font-mono text-sm font-medium text-text;
+}
+.crate-blurb {
+    @apply text-muted text-sm leading-relaxed;
 }
 
-/* Community call to action. */
+/* Community: a heading beside a list of ways in. */
 .community {
-    @apply relative overflow-hidden text-center rounded-3xl border border-text/10 bg-surface/40 px-6 py-16 sm:py-20;
+    @apply grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start rounded-xl border border-line bg-raised p-6 sm:p-10;
 }
-.community-glow {
-    @apply absolute inset-0 pointer-events-none opacity-60;
-    background:
-        radial-gradient(ellipse 40% 60% at 15% 0%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent),
-        radial-gradient(ellipse 40% 60% at 85% 100%, color-mix(in srgb, var(--color-purple) 30%, transparent), transparent),
-        radial-gradient(ellipse 30% 50% at 50% 120%, color-mix(in srgb, var(--color-red) 25%, transparent), transparent);
+.way-in {
+    @apply flex items-center gap-4 py-4 border-b border-line no-underline;
+}
+.way-in:first-child {
+    @apply pt-0;
+}
+.way-in:last-child {
+    @apply border-b-0 pb-0;
+}
+.way-in:hover {
+    @apply opacity-100;
+}
+.way-in-icon {
+    @apply inline-flex items-center justify-center shrink-0 w-10 h-10 rounded-lg border border-line bg-bg text-subtle text-lg transition-colors;
+}
+.way-in:hover .way-in-icon {
+    @apply text-accent border-accent/40;
+}
+.way-in-title {
+    @apply font-medium text-text;
+}
+.way-in-body {
+    @apply text-sm text-muted truncate;
+}
+.way-in-arrow {
+    @apply ml-auto text-muted transition-all;
+}
+.way-in:hover .way-in-arrow {
+    @apply text-accent translate-x-1;
 }
 
 /* Roadmaps (assets/js/roadmaps.js builds the cards and modal). */
 .roadmap-tabs {
-    @apply sticky top-0 z-30 flex gap-2 overflow-x-auto py-3 mb-10 bg-bg/85 backdrop-blur;
+    @apply sticky top-[53px] z-30 flex gap-2 overflow-x-auto py-3 mb-10 bg-bg;
 }
 .roadmap-tab {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full border border-text/10 text-muted font-semibold whitespace-nowrap no-underline transition-colors;
+    @apply inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-line-strong text-muted text-sm font-medium whitespace-nowrap no-underline transition-colors;
 }
 .roadmap-tab:hover {
     @apply text-text border-text/30 opacity-100;
 }
 .roadmap-tab[data-active] {
-    @apply bg-accent text-bg border-accent;
+    @apply bg-text text-bg border-text;
 }
 .roadmap-tab-count:not(:empty) {
     @apply text-xs px-1.5 rounded-full bg-text/10;
@@ -234,13 +384,13 @@
 }
 
 .roadmap-card {
-    @apply flex flex-col gap-3 h-56 p-6 text-left rounded-xl border border-text/10 bg-surface/30 overflow-hidden cursor-pointer transition-all;
+    @apply flex flex-col gap-3 h-56 p-6 text-left rounded-xl border border-line bg-raised overflow-hidden cursor-pointer transition-colors;
 }
 .roadmap-card:hover {
-    @apply bg-surface border-accent/40 -translate-y-0.5;
+    @apply border-line-strong;
 }
 .roadmap-card-title {
-    @apply text-lg font-bold text-text transition-colors;
+    @apply text-lg font-semibold tracking-tight text-text transition-colors;
 }
 .roadmap-card:hover .roadmap-card-title {
     @apply text-accent;
@@ -270,10 +420,10 @@
     display: none;
 }
 .roadmap-modal-backdrop {
-    @apply absolute inset-0 bg-black/60 backdrop-blur-sm;
+    @apply absolute inset-0 bg-black/60;
 }
 .roadmap-modal-panel {
-    @apply relative flex flex-col w-full max-w-3xl max-h-[85vh] overflow-hidden rounded-2xl border border-text/10 bg-bg shadow-2xl;
+    @apply relative flex flex-col w-full max-w-3xl max-h-[85vh] overflow-hidden rounded-xl border border-line-strong bg-bg;
 }
 .roadmap-modal-head {
     @apply flex items-start justify-between gap-4 p-6 border-b border-text/10;
@@ -282,7 +432,7 @@
     @apply mb-3;
 }
 .roadmap-modal-title {
-    @apply text-2xl font-extrabold text-text;
+    @apply text-2xl font-semibold tracking-tight text-text;
 }
 .roadmap-modal-link {
     @apply text-xs font-mono text-muted hover:text-accent underline underline-offset-4;
