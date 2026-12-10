@@ -114,28 +114,13 @@
 )
 
 // Small crates the projects above are built on. Not shown on the site
-// for now: most live under nixonyh, not voxell-tech, so they aren't
-// Voxell's yet. content/index.typ and content/projects/index.typ listed
-// them, as `vis.crate-card(c)` cards.
+// for now: content/index.typ and content/projects/index.typ listed them
+// as `vis.crate-card(c)` cards. Only crates under voxell-tech belong
+// here.
 #let foundations = (
-  (
-    id: "field_path",
-    repo: "nixonyh/field_path",
-    blurb: "Type-safe, no-std field access and reflection.",
-  ),
   (
     id: "rectree",
     repo: "voxell-tech/rectree",
     blurb: "User interfaces as a tree of rectangles.",
-  ),
-  (
-    id: "sparse_map",
-    repo: "nixonyh/sparse_map",
-    blurb: "A sparse map with stable generational keys.",
-  ),
-  (
-    id: "lenz",
-    repo: "nixonyh/lenz",
-    blurb: "Compile-time paths to nested fields, as reusable handles.",
   ),
 )
