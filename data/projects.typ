@@ -41,6 +41,8 @@
     // A reel of apps built with it: Hamlet, Moxie and Orygami.
     image: "fynix.webp",
     video: "fynix",
+    logo: "fynix.svg",
+    logo-light: "fynix-light.svg",
     stars: 18,
     roadmap: true,
   ),
