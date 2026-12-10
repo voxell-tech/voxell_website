@@ -79,6 +79,37 @@ body > nav a:has(> .brand) {
     @apply h-6 w-auto;
 }
 
+/* Who has contributed, in the Community section (components/contributors.typ). */
+.contributors {
+    @apply flex flex-col gap-3;
+}
+/* At the bottom of the Community card, across both columns. */
+.community > .contributors {
+    @apply lg:col-span-2 pt-8 border-t border-line;
+}
+.contributors-label {
+    @apply text-sm text-muted;
+}
+.contributors-label strong {
+    @apply font-medium text-text;
+}
+.contributors-label a {
+    @apply underline decoration-text/20 underline-offset-2 hover:text-text;
+}
+.contributors-list {
+    @apply flex flex-wrap gap-1.5 list-none p-0 m-0;
+}
+.contributors-list a {
+    @apply block rounded-full;
+}
+.contributors-list img {
+    @apply block size-7 rounded-full bg-line opacity-80 transition duration-150;
+}
+.contributors-list a:hover img,
+.contributors-list a:focus-visible img {
+    @apply opacity-100 -translate-y-0.5;
+}
+
 /* Sections pad themselves (project.typ drops the kit's container),
    so each one is a centred column with room on the sides. */
 .section {
@@ -330,7 +361,7 @@ body > nav a:has(> .brand) {
 
 /* Community: a heading beside a list of ways in. */
 .community {
-    @apply grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start rounded-xl border border-line bg-raised p-6 sm:p-10;
+    @apply grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start;
 }
 .way-in {
     @apply flex items-center gap-4 py-4 border-b border-line no-underline;

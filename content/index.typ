@@ -2,6 +2,7 @@
 #import "/components/visuals.typ" as vis
 #import "/data/projects.typ": foundations, projects
 #import "/shared/links.typ": links
+#import "/components/contributors.typ": contributor-strip
 
 #tola-meta((
   title: none,
@@ -131,5 +132,6 @@
         [How the projects work.],
       )
     })
+    #contributor-strip
   ]
 ]

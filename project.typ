@@ -54,5 +54,5 @@
   // Words, not badges, so the nav can breathe.
   nav-gap: "gap-5",
   chapters: (),
-  scripts: ("/js/stars.js", "/js/videos.js"),
+  scripts: ("/js/stars.js", "/js/contributors.js", "/js/videos.js"),
 )
