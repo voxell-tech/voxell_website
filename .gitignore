@@ -6,3 +6,6 @@
 /node_modules
 content/.tola
 .DS_Store
+/scripts/videos/*/target
+/scripts/videos/*/frames
+/scripts/videos/*/Cargo.lock
