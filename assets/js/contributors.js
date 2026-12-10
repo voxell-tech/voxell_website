@@ -3,12 +3,12 @@
 // public voxell-tech repository (forks and archived repos left out, like
 // scripts/contributors.py) and swaps the avatars in if the list changed.
 // Costs one request for the repos and one for each of them, so the answer
-// is kept for a day, and nothing changes if GitHub says no (a visitor is
+// is kept for a week, and nothing changes if GitHub says no (a visitor is
 // allowed 60 requests an hour).
 
 const ORG = "voxell-tech";
 const KEY = "voxell-contributors";
-const TTL = 24 * 60 * 60 * 1000;
+const TTL = 7 * 24 * 60 * 60 * 1000;
 
 function cached() {
   try {
