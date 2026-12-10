@@ -342,23 +342,6 @@ body > nav a:has(> .brand) {
     @apply border-accent/60 text-accent opacity-100;
 }
 
-/* Foundation crates: one ruled grid, the gaps drawn as hairlines. */
-.crates {
-    @apply overflow-hidden rounded-xl border border-line bg-line;
-}
-.crate {
-    @apply flex flex-col gap-2 p-5 bg-bg no-underline transition-colors;
-}
-.crate:hover {
-    @apply bg-raised opacity-100;
-}
-.crate-name {
-    @apply inline-flex items-center gap-1.5 font-mono text-sm font-medium text-text;
-}
-.crate-blurb {
-    @apply text-muted text-sm leading-relaxed;
-}
-
 /* Community: a heading beside a list of ways in. */
 .community {
     @apply grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start;

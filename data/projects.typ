@@ -112,15 +112,3 @@
     roadmap: false,
   ),
 )
-
-// Small crates the projects above are built on. Not shown on the site
-// for now: content/index.typ and content/projects/index.typ listed them
-// as `vis.crate-card(c)` cards. Only crates under voxell-tech belong
-// here.
-#let foundations = (
-  (
-    id: "rectree",
-    repo: "voxell-tech/rectree",
-    blurb: "User interfaces as a tree of rectangles.",
-  ),
-)

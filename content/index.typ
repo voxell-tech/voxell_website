@@ -42,12 +42,12 @@
     })
     #html.p(class: "hero-stats")[
       #html.span[
-        #html.elem("strong", attrs: (data-stars-total: ""))[817]
+        #html.elem("strong", attrs: (data-stars-total: ""))[841]
         stars on GitHub
       ]
       #html.span(class: "hero-stats-sep", aria-hidden: true)[/]
       #html.span[
-        #html.elem("strong", attrs: (data-repo-count: ""))[20]
+        #html.elem("strong", attrs: (data-repo-count: ""))[21]
         open-source repos
       ]
     ]

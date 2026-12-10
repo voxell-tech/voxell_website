@@ -1,8 +1,9 @@
 // Live GitHub numbers. Every `[data-stars="owner/name"]` shows that
 // repo's stars, `[data-stars-total]` the sum over voxell-tech, and
-// `[data-repo-count]` how many public repos it has. The page ships
-// with a snapshot, so this only refreshes it: one request to GitHub,
-// cached for an hour, and nothing changes if it fails.
+// `[data-repo-count]` how many public repos it has. Archived repos
+// aren't counted. The page ships with a snapshot, so this only
+// refreshes it: one request to GitHub, cached for an hour, and nothing
+// changes if it fails.
 
 const KEY = "voxell-org-repos";
 const TTL = 60 * 60 * 1000;
@@ -24,10 +25,13 @@ async function load() {
     "https://api.github.com/orgs/voxell-tech/repos?per_page=100&type=public",
   );
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  repos = (await response.json()).map((r) => ({
-    name: r.full_name,
-    stars: r.stargazers_count,
-  }));
+  // Archived repos aren't counted, or shown.
+  repos = (await response.json())
+    .filter((r) => !r.archived)
+    .map((r) => ({
+      name: r.full_name,
+      stars: r.stargazers_count,
+    }));
   try {
     localStorage.setItem(KEY, JSON.stringify({ data: repos, ts: Date.now() }));
   } catch {}

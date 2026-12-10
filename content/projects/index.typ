@@ -4,7 +4,7 @@
 
 #tola-meta((
   title: "Projects",
-  summary: "Every Voxell project: MotionGfx, Fynix, Velyst, Hamlet, Moxie, Xad, Cornix, and the small crates they're built on.",
+  summary: "Every Voxell project: MotionGfx, Fynix, Velyst, Hamlet, Moxie, Xad, and Cornix.",
 ))
 
 #html.section(class: "section page-top")[
