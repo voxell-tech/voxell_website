@@ -5,7 +5,8 @@ contributions first. Needs the GitHub CLI, logged in.
 
     python3 scripts/contributors.py
 
-The site ships this snapshot, so rerun it now and then.
+The deploy workflow runs it every Monday, before building the site. The
+committed file is the fallback for when GitHub can't answer.
 """
 
 import json

@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every Monday, so the contributors strip stays current: the build
+  # reruns scripts/contributors.py.
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
@@ -47,6 +51,13 @@ jobs:
           curl -sLO https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64
           chmod +x tailwindcss-linux-x64
           sudo mv tailwindcss-linux-x64 /usr/local/bin/tailwindcss
+
+      # Who has contributed, for the Community section. If GitHub can't
+      # answer, the list committed in data/contributors.typ stays.
+      - name: Refresh contributors
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/contributors.py || echo "::warning::Could not refresh the contributors; using the committed list."
 
       - name: Build
         run: tola build
