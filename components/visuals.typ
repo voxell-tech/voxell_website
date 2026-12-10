@@ -142,19 +142,6 @@
   ]
 ]
 
-/// A small crate: its name, one line, and where it lives.
-#let crate-card(c) = html.a(
-  class: "crate group",
-  href: "https://github.com/" + c.repo,
-  ..external,
-)[
-  #html.span(class: "crate-name")[
-    #c.id
-    #html.span(class: "card-arrow", aria-hidden: true)[↗]
-  ]
-  #html.span(class: "crate-blurb")[#c.blurb]
-]
-
 /// A section's heading: a small label above its tagline, an optional
 /// line under them, and an optional link off to the side. `level`
 /// is 1 for a page's own heading.

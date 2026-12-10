@@ -1,7 +1,8 @@
 #import "@tola/source:0.0.0": tola-meta
 #import "/components/visuals.typ" as vis
-#import "/data/projects.typ": foundations, projects
+#import "/data/projects.typ": projects
 #import "/shared/links.typ": links
+#import "/components/contributors.typ": contributor-strip
 
 #tola-meta((
   title: none,
@@ -41,12 +42,12 @@
     })
     #html.p(class: "hero-stats")[
       #html.span[
-        #html.elem("strong", attrs: (data-stars-total: ""))[817]
+        #html.elem("strong", attrs: (data-stars-total: ""))[841]
         stars on GitHub
       ]
       #html.span(class: "hero-stats-sep", aria-hidden: true)[/]
       #html.span[
-        #html.elem("strong", attrs: (data-repo-count: ""))[20]
+        #html.elem("strong", attrs: (data-repo-count: ""))[21]
         open-source repos
       ]
     ]
@@ -77,19 +78,6 @@
     for id in ("motiongfx", "fynix", "velyst", "hamlet") {
       vis.card(by-id.at(id), featured: true)
     }
-  })
-]
-
-// The small crates underneath.
-#html.section(class: "section section-tight")[
-  #vis.heading(
-    [Foundations],
-    [The Small Crates Underneath],
-    body: [Pieces the projects above are built from, each usable on its
-      own.],
-  )
-  #html.div(class: "grid gap-px sm:grid-cols-2 lg:grid-cols-4 crates", {
-    for c in foundations { vis.crate-card(c) }
   })
 ]
 
@@ -131,5 +119,6 @@
         [How the projects work.],
       )
     })
+    #contributor-strip
   ]
 ]

@@ -112,27 +112,3 @@
     roadmap: false,
   ),
 )
-
-// Small crates the projects above are built on.
-#let foundations = (
-  (
-    id: "field_path",
-    repo: "nixonyh/field_path",
-    blurb: "Type-safe, no-std field access and reflection.",
-  ),
-  (
-    id: "rectree",
-    repo: "voxell-tech/rectree",
-    blurb: "User interfaces as a tree of rectangles.",
-  ),
-  (
-    id: "sparse_map",
-    repo: "nixonyh/sparse_map",
-    blurb: "A sparse map with stable generational keys.",
-  ),
-  (
-    id: "lenz",
-    repo: "nixonyh/lenz",
-    blurb: "Compile-time paths to nested fields, as reusable handles.",
-  ),
-)
