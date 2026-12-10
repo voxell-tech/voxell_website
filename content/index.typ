@@ -1,6 +1,6 @@
 #import "@tola/source:0.0.0": tola-meta
 #import "/components/visuals.typ" as vis
-#import "/data/projects.typ": foundations, projects
+#import "/data/projects.typ": projects
 #import "/shared/links.typ": links
 #import "/components/contributors.typ": contributor-strip
 
@@ -78,19 +78,6 @@
     for id in ("motiongfx", "fynix", "velyst", "hamlet") {
       vis.card(by-id.at(id), featured: true)
     }
-  })
-]
-
-// The small crates underneath.
-#html.section(class: "section section-tight")[
-  #vis.heading(
-    [Foundations],
-    [The Small Crates Underneath],
-    body: [Pieces the projects above are built from, each usable on its
-      own.],
-  )
-  #html.div(class: "grid gap-px sm:grid-cols-2 lg:grid-cols-4 crates", {
-    for c in foundations { vis.crate-card(c) }
   })
 ]
 

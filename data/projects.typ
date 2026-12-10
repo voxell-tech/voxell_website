@@ -113,7 +113,10 @@
   ),
 )
 
-// Small crates the projects above are built on.
+// Small crates the projects above are built on. Not shown on the site
+// for now: most live under nixonyh, not voxell-tech, so they aren't
+// Voxell's yet. content/index.typ and content/projects/index.typ listed
+// them, as `vis.crate-card(c)` cards.
 #let foundations = (
   (
     id: "field_path",
