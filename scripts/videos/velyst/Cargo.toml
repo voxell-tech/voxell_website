@@ -1,0 +1,19 @@
+[package]
+name = "fourier"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bevy = { version = "0.20", default-features = true }
+bevy_motiongfx = { git = "https://github.com/voxell-tech/motiongfx", rev = "f857684" }
+velyst_motiongfx = { git = "https://github.com/voxell-tech/motiongfx", rev = "f857684" }
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]

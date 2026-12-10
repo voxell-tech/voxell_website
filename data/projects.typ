@@ -4,7 +4,7 @@
 //
 // `image` is under assets/images/projects/, cropped to its tile from
 // `focus` (a CSS object-position, "top" when unset). `video` names a
-// silent loop under assets/videos/ (`<video>.mp4`, 960x600) that plays
+// silent loop under assets/videos/ (`<video>.mp4`, 16:10) that plays
 // over the image once the card is on screen; the image is its poster.
 // `logo` is the project's own mark under assets/images/logos/, shown
 // beside its name, with `logo-light` for the light theme when the mark
@@ -20,7 +20,8 @@
     site: "https://motiongfx.voxell.dev",
     blurb: "Motion graphics in plain Rust, on any renderer.",
     tags: ("Rust", "Animation"),
-    // Orygami's turbofan board, the engine assembling.
+    // A field of cubes popping in, rippling, and rewinding
+    // (scripts/videos/motiongfx).
     image: "motiongfx.webp",
     video: "motiongfx",
     // MotionGfx's mark (motiongfx/assets/logo/): base8 on dark, base1 on
@@ -50,7 +51,8 @@
     site: none,
     blurb: "Interactive Typst content in Bevy, drawn with Vello.",
     tags: ("Rust", "Bevy", "Typst"),
-    // Orygami's turbofan board, its Brayton cycle typeset and plotted.
+    // A Fourier series, typeset and plotted as it grows
+    // (scripts/videos/velyst).
     image: "velyst.webp",
     video: "velyst",
     logo: "velyst.svg",
