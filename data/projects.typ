@@ -24,8 +24,8 @@
     // (scripts/videos/motiongfx).
     image: "motiongfx.webp",
     video: "motiongfx",
-    // MotionGfx's mark (motiongfx/assets/logo/): base8 on dark, base1 on
-    // light, from monokai_vox's dark palette.
+    // MotionGfx's mark (motiongfx/assets/logo/): cyan fading to the ink,
+    // white on dark and black on light.
     logo: "motiongfx.svg",
     logo-light: "motiongfx-light.svg",
     stars: 408,
