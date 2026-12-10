@@ -50,7 +50,7 @@
     id: "velyst",
     title: "Velyst",
     repo: "voxell-tech/velyst",
-    site: none,
+    site: "https://velyst.voxell.dev",
     blurb: "Interactive Typst content in Bevy, drawn with Vello.",
     tags: ("Rust", "Bevy", "Typst"),
     // A Fourier series, typeset and plotted as it grows
