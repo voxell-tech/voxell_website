@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><mask id="cut-light" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+    <rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
+    <g stroke="#000" stroke-width="3.2" stroke-linecap="butt">
+      <line x1="4.76" y1="91.48" x2="62" y2="30"/><line x1="90.08" y1="45.34" x2="1.92" y2="91.16"/>
+    </g>
+  </mask></defs><g mask="url(#cut-light)">
+    <polygon points="8,88 30,12 62,30" fill="#1C8CA8"/>
+    <polygon points="8,88 62,30 83.6,26.1 89.32,39 84,48.5" fill="#7058BE"/>
+    <polygon points="72,54.74 73,63.24 34,74.49" fill="#1C8CA8"/>
+    <polygon points="83.6,26.1 72.01,35.03 89.32,39" fill="#1C8CA8"/>
+  </g></svg>

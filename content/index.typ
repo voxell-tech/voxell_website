@@ -6,7 +6,7 @@
 
 #tola-meta((
   title: none,
-  summary: "Voxell builds open-source Rust tools for makers: MotionGfx for motion graphics, Fynix for UI, Velyst for interactive Typst, and Hamlet for leading AI agents.",
+  summary: "Voxell makes Hamlet, for leading AI agents, and Orygami, a canvas you talk to, on its own open-source Rust tools: MotionGfx for motion graphics, Fynix for UI, and Velyst for interactive Typst.",
 ))
 
 #let by-id = projects.map(p => (p.id, p)).to-dict()
@@ -18,10 +18,6 @@
   data-demo-src: "/js/voxels.js",
 ))[
   #html.div(class: "hero-copy")[
-    #html.p(class: "hero-eyebrow")[
-      #html.span(class: "hero-dot")[]
-      Open source, written in Rust
-    ]
     #html.h1(class: "hero-title")[
       Building tools to solve #html.span(class: "hero-em")[real],
       #html.span(class: "hero-em")[challenging] problems.
@@ -61,21 +57,37 @@
   ]
 ]
 
-// Projects: the four on show, two by two, each with its clip.
+// Projects: the apps first, two by two, then the libraries they are
+// built on, three across, each with its clip. The grids are built in code, not
+// markup: whitespace between markup lines becomes elements, and each
+// would take a cell of the grid.
 #html.elem("section", attrs: (
   id: "projects",
   class: "section scroll-mt-16",
 ))[
   #vis.heading(
-    [Projects],
+    [Apps],
+    [What We Make],
+    body: [Built on our own libraries, below.],
+  )
+  #html.div(class: "grid gap-5 md:grid-cols-2", {
+    for id in ("hamlet", "orygami") {
+      vis.card(by-id.at(id), featured: true)
+    }
+  })
+]
+
+#html.elem("section", attrs: (
+  id: "libraries",
+  class: "section scroll-mt-16",
+))[
+  #vis.heading(
+    [Libraries],
     [What We're Building],
     body: [Every one of these is free and open source.],
-    action: html.a(class: "text-link", href: "/projects/")[All Projects →],
   )
-  // Built in code, not markup: whitespace between markup lines
-  // becomes elements, and each would take a cell of the grid.
-  #html.div(class: "grid gap-5 md:grid-cols-2", {
-    for id in ("motiongfx", "fynix", "velyst", "hamlet") {
+  #html.div(class: "grid gap-5 md:grid-cols-2 lg:grid-cols-3", {
+    for id in ("motiongfx", "fynix", "velyst") {
       vis.card(by-id.at(id), featured: true)
     }
   })
@@ -88,7 +100,7 @@
       #html.p(class: "section-label")[Community]
       #html.h2(class: "section-title")[Build It With Us]
       #html.p(class: "section-lede")[
-        Pick an issue from the roadmaps, or come say hi on Discord.
+        Pick up an open issue on GitHub, or come say hi on Discord.
         Donations on Open Collective keep the work going.
       ]
     ]
@@ -100,11 +112,10 @@
         [Chat with the people who build it.],
       )
       vis.way-in(
-        "/roadmaps/",
+        links.github,
         "github",
-        [Roadmaps],
+        [GitHub],
         [Open issues you can pick up.],
-        leaves: false,
       )
       vis.way-in(
         links.opencollective,

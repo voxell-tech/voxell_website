@@ -18,6 +18,5 @@
   ]
   #html.div(class: "flex flex-wrap justify-center gap-3", {
     html.a(class: "button button-primary", href: "/")[Go Home]
-    html.a(class: "button", href: "/projects/")[See Projects]
   })
 ]

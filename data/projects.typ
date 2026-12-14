@@ -1,6 +1,5 @@
-// Voxell's projects, in the order the site shows them. The projects
-// page lists them all and the roadmaps take those with `roadmap`; the
-// home page picks its four by id.
+// Voxell's projects. The home page picks its apps and libraries by id;
+// the rest are kept for when the site lists every project again.
 //
 // `image` is under assets/images/projects/, cropped to its tile from
 // `focus` (a CSS object-position, "top" when unset). `video` names a
@@ -9,8 +8,8 @@
 // `logo` is the project's own mark under assets/images/logos/, shown
 // beside its name, with `logo-light` for the light theme when the mark
 // needs one. `stars` is a snapshot from GitHub, shown until assets/js/stars.js
-// fetches live counts.
-// `roadmap` puts the project on /roadmaps/.
+// fetches live counts. A project whose source isn't public has
+// `repo: none` and no `stars`.
 
 #let projects = (
   (
@@ -29,7 +28,6 @@
     logo: "motiongfx.svg",
     logo-light: "motiongfx-light.svg",
     stars: 408,
-    roadmap: true,
   ),
   (
     id: "fynix",
@@ -44,7 +42,6 @@
     logo: "fynix.svg",
     logo-light: "fynix-light.svg",
     stars: 18,
-    roadmap: true,
   ),
   (
     id: "velyst",
@@ -59,7 +56,6 @@
     video: "velyst",
     logo: "velyst.svg",
     stars: 273,
-    roadmap: true,
   ),
   (
     id: "hamlet",
@@ -75,7 +71,21 @@
     logo: "hamlet.svg",
     logo-light: "hamlet-light.svg",
     stars: 8,
-    roadmap: true,
+  ),
+  (
+    id: "orygami",
+    title: "Orygami",
+    repo: none,
+    site: "https://orygami.tech",
+    blurb: "A canvas you talk to: say what you want to see, and it draws it.",
+    tags: ("Rust", "Bevy", "AI"),
+    // A turbofan drawn station by station (orygami.tech's hero).
+    image: "orygami.webp",
+    video: "orygami",
+    // Orygami's mark (orygami-landing/brand/), in cyan and purple on
+    // dark and deeper ones on light.
+    logo: "orygami.svg",
+    logo-light: "orygami-light.svg",
   ),
   (
     id: "moxie",
@@ -86,7 +96,6 @@
     tags: ("Rust", "Bevy", "Editor"),
     image: "moxie.webp",
     stars: 18,
-    roadmap: false,
   ),
   (
     id: "xad",
@@ -98,7 +107,6 @@
     image: "xad.webp",
     focus: "center",
     stars: 11,
-    roadmap: true,
   ),
   (
     id: "cornix",
@@ -109,6 +117,5 @@
     tags: ("Rust", "IoT"),
     image: none,
     stars: 1,
-    roadmap: false,
   ),
 )

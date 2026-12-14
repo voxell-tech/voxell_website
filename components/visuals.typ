@@ -95,50 +95,10 @@
         #project.title
         #html.span(class: "card-arrow", aria-hidden: true)[↗]
       ]
-      #stars(project.repo, project.stars)
+      #if project.repo != none { stars(project.repo, project.stars) }
     ]
     #html.p(class: "card-blurb")[#project.blurb]
     #tags(project)
-  ]
-]
-
-/// One project as a row of the projects index: picture beside its
-/// name, words and links.
-#let row(project) = html.article(class: "project-row")[
-  // The title links too, so the picture stays out of the tab order.
-  #html.elem("a", attrs: (
-    class: "project-row-media",
-    href: home(project),
-    tabindex: "-1",
-    aria-hidden: "true",
-    target: "_blank",
-    rel: "noopener noreferrer",
-  ))[#media(project)]
-  #html.div(class: "project-row-body")[
-    #tags(project)
-    #html.h2(class: "project-row-title")[
-      #html.a(href: home(project), ..external)[
-        #logo(project)
-        #project.title
-      ]
-    ]
-    #html.p(class: "project-row-blurb")[#project.blurb]
-    #html.div(class: "project-row-links", {
-      if project.site != none {
-        html.a(class: "link-pill", href: project.site, ..external)[Website ↗]
-      }
-      html.a(
-        class: "link-pill",
-        href: "https://github.com/" + project.repo,
-        ..external,
-      )[GitHub ↗]
-      if project.roadmap {
-        html.a(class: "link-pill", href: "/roadmaps/#" + project.id)[
-          Roadmap
-        ]
-      }
-      stars(project.repo, project.stars)
-    })
   ]
 ]
 
