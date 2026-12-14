@@ -47,20 +47,6 @@ body {
 body > nav {
     @apply sticky top-0 z-40 bg-bg border-line;
 }
-/* The kit's donate button glows and beats; here it sits flat like the
-   rest of the page. */
-body > nav .donate-button {
-    @apply rounded-lg border-0 px-3;
-    animation: none;
-    box-shadow: none;
-}
-body > nav .donate-button::after,
-body > nav .donate-heart {
-    animation: none;
-}
-body > nav .donate-button::after {
-    display: none;
-}
 body > footer {
     @apply border-line mt-0;
 }
