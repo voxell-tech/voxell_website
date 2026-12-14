@@ -51,16 +51,13 @@ site.typ            # Entry: hands project.typ to the shared kit
 project.typ         # Nav, brand and SEO settings for the kit
 data/projects.typ   # Every project: blurb, image, tags, star snapshot
 content/
-  index.typ         # Home: voxel hero, project bento, community
-  projects/         # /projects/
-  roadmaps/         # /roadmaps/, open issues from GitHub
+  index.typ         # Home: voxel hero, apps, libraries, community
   404.typ
 components/
   visuals.typ       # Project tiles, section headings
 assets/
   js/voxels.js      # The hero's voxel field (Canvas 2D)
   js/stars.js       # Live GitHub star and repo counts
-  js/roadmaps.js    # Roadmap tabs, issue cards and modal
   images/projects/  # Project screenshots
   styles/           # Tailwind CSS entry point
 scripts/

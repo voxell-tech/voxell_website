@@ -26,8 +26,6 @@
     html.span[Voxell]
   }),
   nav: parts => (
-    (label: [Projects], href: "/projects/", match: "/projects"),
-    (label: [Roadmaps], href: "/roadmaps/", match: "/roadmaps"),
     (label: [Blog], href: links.blog, external: true),
     (separator: true),
     (
